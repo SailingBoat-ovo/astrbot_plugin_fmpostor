@@ -12,12 +12,15 @@ License: GPL-3.0
 
 ### 能做什么
 
-| 群命令 | 作用 |
+| 群命令（默认） | 作用 |
 |---|---|
-| `#在线状态`（或面板里配置的其它状态命令） | 查看服务器当前的房间列表 |
+| `#在线状态` | 查看服务器当前的房间列表 |
 | `#订阅 房间号` | 该房间游戏结束时在本群提醒 |
 | `#退订 房间号` | 取消订阅 |
-| `#帮助` | 命令帮助 |
+| `#会话ID` / `#sid` | 查看本群的会话 ID（配置推送用） |
+| `#帮助` / `#help` | 命令帮助 |
+
+> 以上命令都可以在 Fmpostor 面板「QQ 群房间广播」里改名、加别名（Fmpostor Max-800.2-20261129-fix2 起），插件会自动跟着用新命令。
 
 另外，服务端会通过 AstrBot 主动往群里发消息：房主在游戏里发 `/m` 推送房间报告、面板里的定时公告、订阅提醒。
 
@@ -103,12 +106,15 @@ AstrBot 管理面板 → 插件 → Fmpostor 服务端桥接 → 配置：
 
 ### What it does
 
-| Group command | What it does |
+| Group command (default) | What it does |
 |---|---|
-| `#在线状态` (or any other status command configured in the panel) | Show the server's current room list |
+| `#在线状态` | Show the server's current room list |
 | `#订阅 <room code>` | Get a reminder in this group when that room's game ends |
 | `#退订 <room code>` | Cancel the subscription |
-| `#帮助` | Command help |
+| `#会话ID` / `#sid` | Show this group's session ID (for setting up pushes) |
+| `#帮助` / `#help` | Command help |
+
+> Every command above can be renamed or given aliases in the Fmpostor panel's QQ group broadcast settings (Fmpostor Max-800.2-20261129-fix2 and later); the plugin picks up the new commands automatically.
 
 The server also sends messages to groups on its own through AstrBot: room reports when a host types `/m` in game, scheduled announcements from the panel, and subscription reminders.
 
