@@ -66,7 +66,7 @@ AstrBot 管理面板 → 插件 → Fmpostor 服务端桥接 → 配置：
 `/m` 推送、定时公告、订阅提醒是服务端主动发出的，需要 AstrBot 的 OpenAPI：
 
 1. AstrBot 管理面板 → 设置 → **OpenAPI** → 创建 API Key，勾选 **`im`** 权限，复制 Key（形如 `abk_…`）。
-2. 在要推送的群里发 `/sid`，机器人会回复这个群的会话 ID（UMO），形如 `qq_official:GroupMessage:xxxx`。
+2. 在要推送的群里 @机器人 发 `#会话ID`（本插件提供；AstrBot 自带的 `/sid` 在 QQ 官方机器人的群里不一定有回复），机器人会回复这个群的会话 ID（UMO），格式是 `机器人ID:GroupMessage:群ID`。请整段复制，不要手写：第一段是你在 AstrBot 里给机器人起的 ID（不一定是 `qq_official`），QQ 官方机器人的群 ID 也不是 QQ 群号。
 3. 回到 Fmpostor 面板的 **QQ 群房间广播（AstrBot）** 卡片，填写：
    - **启用**：开启
    - **AstrBot 地址**：如 `http://127.0.0.1:6185`
@@ -157,7 +157,7 @@ Save. Send `#在线状态` in the group; if the bot answers with the room list, 
 `/m` pushes, scheduled announcements and subscription reminders are sent by the server and need AstrBot's OpenAPI:
 
 1. AstrBot dashboard → Settings → **OpenAPI** → create an API key with the **`im`** scope and copy it (it looks like `abk_…`).
-2. Send `/sid` in the group you want to push to; the bot replies with that group's session ID (UMO), e.g. `qq_official:GroupMessage:xxxx`.
+2. In the group you want to push to, @ the bot and send `#会话ID` (provided by this plugin; AstrBot's built-in `/sid` may not answer in QQ official bot groups); the bot replies with that group's session ID (UMO), shaped `botID:GroupMessage:groupID`. Copy it as a whole instead of typing it: the first part is the ID you gave the bot in AstrBot (not necessarily `qq_official`), and a QQ official bot's group ID is not the QQ group number.
 3. Back in the Fmpostor panel's **QQ 群房间广播（AstrBot）** card, fill in:
    - **Enabled**: on
    - **AstrBot address**: e.g. `http://127.0.0.1:6185`
