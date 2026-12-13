@@ -25,7 +25,7 @@ REQUEST_TIMEOUT_SECONDS = 8
     "astrbot_plugin_fmpostor",
     "SailingBoat-ovo",
     "Fmpostor 服务端桥接：群内 #在线状态 / #订阅 / #退订 / #帮助",
-    "1.0.0",
+    "1.0.1",
 )
 class FmpostorBridge(Star):
     def __init__(self, context: Context, config: AstrBotConfig):
@@ -68,9 +68,10 @@ class FmpostorBridge(Star):
             logger.warning(f"[Fmpostor] 拉取命令列表失败: {e}")
 
     def _is_our_command(self, text: str) -> bool:
-        if text in self._commands:
+        lower = text.lower()
+        if any(lower == c.lower() for c in self._commands):
             return True
-        return any(text.startswith(p) for p in self._prefix_commands)
+        return any(lower.startswith(p.lower()) for p in self._prefix_commands)
 
     # ---------- handler ----------
 
