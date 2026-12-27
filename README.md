@@ -2,7 +2,7 @@
 
 [中文](#中文) · [English](#english)
 
-**Fmpostor 服务端桥接插件** —— 让 [AstrBot](https://github.com/AstrBotDevs/AstrBot) 机器人在 QQ 群里查询 [Fmpostor](https://github.com/SailingBoat-ovo/Fmpostor)（Among Us 私服服务端）的房间状态、订阅游戏结束提醒。AstrBot 可以直接接入 **QQ 官方机器人**。
+**Fmpostor 服务端桥接插件** —— 让 [AstrBot](https://github.com/AstrBotDevs/AstrBot) 机器人在 QQ 群里查询 [Fmpostor](https://github.com/SailingBoat-ovo/Fmpostor)（Among Us 私服服务端）的房间状态。AstrBot 可以直接接入 **QQ 官方机器人**。
 
 License: GPL-3.0
 
@@ -15,14 +15,12 @@ License: GPL-3.0
 | 群命令（默认） | 作用 |
 |---|---|
 | `#在线状态` | 查看服务器当前的房间列表 |
-| `#订阅 房间号` | 该房间游戏结束时在本群提醒 |
-| `#退订 房间号` | 取消订阅 |
 | `#会话ID` / `#sid` | 查看本群的会话 ID（配置推送用） |
 | `#帮助` / `#help` | 命令帮助 |
 
 > 以上命令都可以在 Fmpostor 面板「QQ 群房间广播」里改名、加别名（Fmpostor Max-800.2-20261129-fix2 起），插件会自动跟着用新命令。
 
-另外，服务端会通过 AstrBot 主动往群里发消息：房主在游戏里发 `/m` 推送房间报告、面板里的定时公告、订阅提醒。
+另外，服务端会通过 AstrBot 主动往群里发消息：房主在游戏里发 `/m` 推送房间报告、面板里的定时公告。
 
 ### 准备
 
@@ -66,7 +64,7 @@ AstrBot 管理面板 → 插件 → Fmpostor 服务端桥接 → 配置：
 
 #### 第 4 步：让服务端能主动发消息（可选，但推荐）
 
-`/m` 推送、定时公告、订阅提醒是服务端主动发出的，需要 AstrBot 的 OpenAPI：
+`/m` 推送和定时公告是服务端主动发出的，需要 AstrBot 的 OpenAPI：
 
 1. AstrBot 管理面板 → 设置 → **OpenAPI** → 创建 API Key，勾选 **`im`** 权限，复制 Key（形如 `abk_…`）。
 2. 在要推送的群里 @机器人 发 `#会话ID`（本插件提供；AstrBot 自带的 `/sid` 在 QQ 官方机器人的群里不一定有回复），机器人会回复这个群的会话 ID（UMO），格式是 `机器人ID:GroupMessage:群ID`。请整段复制，不要手写：第一段是你在 AstrBot 里给机器人起的 ID（不一定是 `qq_official`），QQ 官方机器人的群 ID 也不是 QQ 群号。
@@ -93,12 +91,11 @@ AstrBot 管理面板 → 插件 → Fmpostor 服务端桥接 → 配置：
 |---|---|
 | 发 `#在线状态` 没反应，AstrBot 日志里有 `桥接口令不正确` | 插件里的 `bridge_token` 和面板上的不一致（或面板里点过「重新生成」），重新复制填入 |
 | 日志里有 `拉取命令列表失败` / `转发命令失败` | `server_url` 写错或网络不通。在 AstrBot 所在机器上用浏览器打开 `server_url`，确认能访问；记得带上 `/webadmin` |
-| 群命令有回复，但 `/m` 推送、订阅提醒收不到 | 第 4 步没配，或 API Key 没勾 `im` 权限，或推送会话填错；QQ 官方机器人还要检查群里是否开启了「机器人主动在群聊内发言」 |
-| 订阅提醒发到了哪里 | 发回你订阅时所在的群（QQ 官方机器人不能私聊只在群里出现过的成员） |
+| 群命令有回复，但 `/m` 推送收不到 | 第 4 步没配，或 API Key 没勾 `im` 权限，或推送会话填错；QQ 官方机器人还要检查群里是否开启了「机器人主动在群聊内发言」 |
 
 ### 隐私
 
-插件只转发上面列出的命令（列表由服务端下发），其它聊天内容一律不发送给服务端。转发时附带会话 ID、发送者 ID 和昵称，用于订阅提醒和日志。
+插件只转发上面列出的命令（列表由服务端下发），其它聊天内容一律不发送给服务端。转发时附带会话 ID、发送者 ID 和昵称，用于会话识别和日志。
 
 ---
 
@@ -109,14 +106,12 @@ AstrBot 管理面板 → 插件 → Fmpostor 服务端桥接 → 配置：
 | Group command (default) | What it does |
 |---|---|
 | `#在线状态` | Show the server's current room list |
-| `#订阅 <room code>` | Get a reminder in this group when that room's game ends |
-| `#退订 <room code>` | Cancel the subscription |
 | `#会话ID` / `#sid` | Show this group's session ID (for setting up pushes) |
 | `#帮助` / `#help` | Command help |
 
 > Every command above can be renamed or given aliases in the Fmpostor panel's QQ group broadcast settings (Fmpostor Max-800.2-20261129-fix2 and later); the plugin picks up the new commands automatically.
 
-The server also sends messages to groups on its own through AstrBot: room reports when a host types `/m` in game, scheduled announcements from the panel, and subscription reminders.
+The server also sends messages to groups on its own through AstrBot: room reports when a host types `/m` in game, and scheduled announcements from the panel.
 
 ### Requirements
 
@@ -160,7 +155,7 @@ Save. Send `#在线状态` in the group; if the bot answers with the room list, 
 
 #### Step 4: let the server post on its own (optional, recommended)
 
-`/m` pushes, scheduled announcements and subscription reminders are sent by the server and need AstrBot's OpenAPI:
+`/m` pushes and scheduled announcements are sent by the server and need AstrBot's OpenAPI:
 
 1. AstrBot dashboard → Settings → **OpenAPI** → create an API key with the **`im`** scope and copy it (it looks like `abk_…`).
 2. In the group you want to push to, @ the bot and send `#会话ID` (provided by this plugin; AstrBot's built-in `/sid` may not answer in QQ official bot groups); the bot replies with that group's session ID (UMO), shaped `botID:GroupMessage:groupID`. Copy it as a whole instead of typing it: the first part is the ID you gave the bot in AstrBot (not necessarily `qq_official`), and a QQ official bot's group ID is not the QQ group number.
@@ -187,9 +182,8 @@ On the same panel card you can also:
 |---|---|
 | `#在线状态` gets no reply and the AstrBot log says `桥接口令不正确` | The plugin's `bridge_token` doesn't match the panel (or it was regenerated). Copy it again |
 | The log says `拉取命令列表失败` / `转发命令失败` | `server_url` is wrong or unreachable. Open `server_url` in a browser on the AstrBot machine to check, and remember the `/webadmin` part |
-| Group commands work but `/m` pushes and reminders never arrive | Step 4 is missing, the API key lacks the `im` scope, or the target session is wrong. For the official QQ bot, also check the group's "speak proactively" setting |
-| Where do subscription reminders go? | Back to the group you subscribed from (the official QQ bot cannot DM members it only knows from a group) |
+| Group commands work but `/m` pushes never arrive | Step 4 is missing, the API key lacks the `im` scope, or the target session is wrong. For the official QQ bot, also check the group's "speak proactively" setting |
 
 ### Privacy
 
-The plugin forwards only the commands listed above (the list comes from the server); no other chat content is sent. Each forwarded command carries the session ID, sender ID and nickname, used for subscription reminders and logs.
+The plugin forwards only the commands listed above (the list comes from the server); no other chat content is sent. Each forwarded command carries the session ID, sender ID and nickname, used for session discovery and logs.

@@ -1,7 +1,7 @@
 """
 Fmpostor bridge for AstrBot.
 
-把群里的 Fmpostor 命令(#在线状态 / #订阅 / #退订 / #帮助, 以及服主在面板里加的其它状态命令)
+把群里的 Fmpostor 命令(#在线状态 / #会话ID / #帮助, 以及服主在面板里加的其它状态命令)
 转发给 Fmpostor 服务端, 再把服务端给出的回复发回原会话。
 
 · 只转发命令: 命令列表从服务端拉取(每 60 秒刷新), 其它聊天内容一律不外发;
@@ -24,15 +24,15 @@ REQUEST_TIMEOUT_SECONDS = 8
 @register(
     "astrbot_plugin_fmpostor",
     "SailingBoat-ovo",
-    "Fmpostor 服务端桥接：群内 #在线状态 / #订阅 / #退订 / #帮助",
-    "1.0.1",
+    "Fmpostor 服务端桥接：群内 #在线状态 / #会话ID / #帮助",
+    "1.0.2",
 )
 class FmpostorBridge(Star):
     def __init__(self, context: Context, config: AstrBotConfig):
         super().__init__(context)
         self.config = config
         self._commands: list[str] = []
-        self._prefix_commands: list[str] = ["#订阅", "#退订"]
+        self._prefix_commands: list[str] = []
         self._commands_at = 0.0
 
     # ---------- helpers ----------
@@ -60,9 +60,9 @@ class FmpostorBridge(Star):
                         return
                     data = await resp.json(content_type=None)
             self._commands = [c for c in data.get("commands", []) if isinstance(c, str) and c]
-            prefixes = [c for c in data.get("prefixCommands", []) if isinstance(c, str) and c]
-            if prefixes:
-                self._prefix_commands = prefixes
+            raw_prefixes = data.get("prefixCommands")
+            if isinstance(raw_prefixes, list):
+                self._prefix_commands = [c for c in raw_prefixes if isinstance(c, str) and c]
             self._commands_at = time.monotonic()
         except Exception as e:  # noqa: BLE001 - 网络问题不能影响机器人的其它功能
             logger.warning(f"[Fmpostor] 拉取命令列表失败: {e}")
